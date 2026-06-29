@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabir Nihari House — Since 1924 | Karachi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Lato:wght@300;400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --crimson:   #9B1C1C;
+    --deep-red:  #6B0F0F;
+    --saffron:   #E8A020;
+    --gold:      #C8860A;
+    --cream:     #FDF6EC;
+    --warm-off:  #F5ECD8;
+    --char:      #1A1008;
+    --mid:       #5A3A1A;
+    --light-mid: #8B6340;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--char);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--deep-red);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 60px;
+    border-bottom: 2px solid var(--saffron);
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.15rem;
+    color: var(--saffron);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: #f0d9b5;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--saffron); }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px;
+  }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--saffron); border-radius: 2px; transition: 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep-red);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 100px 5% 60px;
+  }
+  /* Aged texture overlay */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(200,134,10,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 30%, rgba(155,28,28,0.3) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  /* Decorative border lines */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(200,134,10,0.25);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1100px;
+    width: 100%;
+  }
+
+  .hero-text { }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 1rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--saffron);
+  }
+  .hero-urdu {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: rgba(255,255,255,0.65);
+    direction: rtl;
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+  }
+  .hero-since {
+    display: inline-block;
+    border: 1px solid var(--saffron);
+    color: var(--saffron);
+    padding: 0.3rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.75);
+    max-width: 420px;
+    margin-bottom: 2rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--saffron);
+    color: var(--deep-red);
+    padding: 0.75rem 1.8rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #f0b030; transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #fff;
+    padding: 0.75rem 1.8rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--saffron); color: var(--saffron); }
+
+  /* Hero photo stack */
+  .hero-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .photo-frame {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+  }
+  .photo-main {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    border: 3px solid var(--saffron);
+  }
+  .photo-badge {
+    position: absolute;
+    bottom: -18px; right: -18px;
+    width: 90px; height: 90px;
+    background: var(--saffron);
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border: 3px solid var(--deep-red);
+    font-family: 'Playfair Display', serif;
+    line-height: 1.1;
+    text-align: center;
+    padding: 8px;
+  }
+  .photo-badge .year { font-size: 1.15rem; font-weight: 900; color: var(--deep-red); }
+  .photo-badge .since { font-size: 0.55rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--deep-red); }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--char);
+    border-top: 3px solid var(--saffron);
+    border-bottom: 1px solid rgba(200,134,10,0.2);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+  }
+  .stat {
+    flex: 1; max-width: 260px;
+    padding: 1.8rem 1rem;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--saffron);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-top: 0.3rem;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 90px 5%; }
+  .section-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    font-weight: 900;
+    color: var(--char);
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .section-line {
+    width: 48px; height: 3px;
+    background: var(--saffron);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: var(--cream); }
+  .about-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .about-text p {
+    font-size: 1rem; line-height: 1.85;
+    color: var(--mid);
+    margin-bottom: 1.2rem;
+  }
+  .about-quote {
+    border-left: 4px solid var(--saffron);
+    padding-left: 1.2rem;
+    margin: 2rem 0;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--crimson);
+    line-height: 1.6;
+  }
+  .about-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 10px;
+  }
+  .about-photos img {
+    width: 100%; height: 200px; object-fit: cover; display: block;
+    border: 2px solid var(--warm-off);
+  }
+  .about-photos img:first-child {
+    grid-column: 1 / -1;
+    height: 260px;
+  }
+
+  /* ── MENU ── */
+  .menu-section { background: var(--char); }
+  .menu-section .section-title { color: #fff; }
+  .menu-section .section-eyebrow { color: var(--saffron); }
+  .menu-inner { max-width: 1100px; margin: 0 auto; }
+  .menu-intro {
+    font-size: 1rem; color: rgba(255,255,255,0.6); line-height: 1.75; max-width: 560px; margin-bottom: 3rem;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    border: 1px solid rgba(200,134,10,0.15);
+    background: rgba(200,134,10,0.1);
+  }
+  .menu-item {
+    background: #1f1208;
+    padding: 1.4rem 1.6rem;
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 1rem;
+    transition: background 0.2s;
+  }
+  .menu-item:hover { background: #2a1a0a; }
+  .menu-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .menu-item-name .urdu {
+    display: block;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    direction: rtl;
+    margin-top: 2px;
+  }
+  .menu-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--saffron);
+    white-space: nowrap;
+  }
+  .menu-note {
+    margin-top: 2rem;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+
+  /* ── GALLERY ── */
+  .gallery { background: var(--warm-off); }
+  .gallery-inner { max-width: 1100px; margin: 0 auto; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 240px 240px;
+    gap: 10px;
+    margin-top: 2.5rem;
+  }
+  .gallery-grid .g1 { grid-column: 1; grid-row: 1; }
+  .gallery-grid .g2 { grid-column: 2; grid-row: 1 / 3; }
+  .gallery-grid .g3 { grid-column: 3; grid-row: 1; }
+  .gallery-grid .g4 { grid-column: 1; grid-row: 2; }
+  .gallery-grid .g5 { grid-column: 3; grid-row: 2; }
+
+  .gallery-grid img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: opacity 0.3s;
+    border: 2px solid transparent;
+  }
+  .gallery-grid img:hover { opacity: 0.88; border-color: var(--saffron); }
+
+  /* ── FIND US ── */
+  .find-us { background: var(--cream); }
+  .find-us-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start;
+  }
+  .info-block { margin-bottom: 2rem; }
+  .info-label {
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--light-mid); margin-bottom: 0.4rem;
+  }
+  .info-value {
+    font-size: 1rem; line-height: 1.7; color: var(--char);
+    font-weight: 400;
+  }
+  .info-value strong { color: var(--crimson); }
+  .map-placeholder {
+    background: #e8dccb;
+    border: 2px solid var(--saffron);
+    height: 340px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 1rem;
+    color: var(--mid);
+  }
+  .map-placeholder svg { opacity: 0.4; }
+  .map-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    background: var(--crimson);
+    color: #fff;
+    padding: 0.7rem 1.6rem;
+    font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .map-link:hover { background: var(--deep-red); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--char);
+    border-top: 3px solid var(--saffron);
+    padding: 2.5rem 5%;
+    text-align: center;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900;
+    color: var(--saffron);
+    margin-bottom: 0.5rem;
+  }
+  .footer-tagline {
+    font-size: 0.78rem; color: rgba(255,255,255,0.35);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .footer-copy {
+    font-size: 0.72rem; color: rgba(255,255,255,0.2);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── MOBILE NAV ── */
+  .mobile-menu {
+    display: none; position: fixed;
+    top: 60px; left: 0; right: 0;
+    background: var(--deep-red);
+    flex-direction: column;
+    padding: 1rem 5% 2rem;
+    z-index: 99;
+    border-bottom: 2px solid var(--saffron);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: #f0d9b5; text-decoration: none;
+    font-size: 0.9rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .mobile-menu a:hover { color: var(--saffron); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
+    .hero-desc { margin: 0 auto 2rem; }
+    .hero-ctas { justify-content: center; }
+    .hero-urdu { text-align: center; }
+    .hero-visual { justify-content: center; }
+    .photo-frame { max-width: 340px; }
+    .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .find-us-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-grid .g1,.gallery-grid .g2,.gallery-grid .g3,.gallery-grid .g4,.gallery-grid .g5 {
+      grid-column: auto; grid-row: auto;
+    }
+    .gallery-grid img, .gallery-grid { height: auto; }
+    .gallery-grid img { height: 200px; }
+    nav .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .stats-bar { flex-wrap: wrap; }
+    .stat { min-width: 140px; }
+  }
+
+  @media (max-width: 520px) {
+    section { padding: 60px 5%; }
+    .hero { padding: 90px 5% 50px; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-grid img { height: 220px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .about-photos { grid-template-columns: 1fr; }
+    .about-photos img:first-child { height: 220px; }
+    .about-photos img { height: 180px; }
+    .hero::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">Sabir Nihari House</a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">Our Story</a>
+  <a href="#menu" onclick="closeMobile()">Menu</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#visit" onclick="closeMobile()">Visit Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Karachi's Most Beloved Nihari</p>
+      <h1 class="hero-title">A Century of<br><em>Authentic</em> Nihari</h1>
+      <p class="hero-urdu">صابر نہاری ہاؤس</p>
+      <span class="hero-since">Est. 1924 · Urdu Bazaar, Karachi</span>
+      <p class="hero-desc">
+        For over a hundred years, Sabir Nihari House has served the same slow-cooked recipe — bone-in beef, hand-ground spices, and a broth that takes all night to perfect. No shortcuts. Ever.
+      </p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn-primary">See Our Menu</a>
+        <a href="#visit" class="btn-outline">Find Us</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="photo-frame">
+        <!-- Using a CSS gradient as placeholder since we can't embed the actual photos -->
+        <div class="photo-main" style="background: linear-gradient(135deg, #6B0F0F 0%, #9B3010 40%, #C85010 100%); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:0.5rem;">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(232,160,32,0.6)" stroke-width="1.2">
+            <circle cx="12" cy="12" r="10"/><path d="M8 12c0-2.2 1.8-4 4-4s4 1.8 4 4-1.8 4-4 4"/><circle cx="12" cy="12" r="1.5" fill="rgba(232,160,32,0.6)" stroke="none"/>
+          </svg>
+          <span style="color:rgba(232,160,32,0.5); font-size:0.75rem; letter-spacing:0.1em; font-family:'Lato',sans-serif; text-transform:uppercase;">Add Your Photo Here</span>
+        </div>
+        <div class="photo-badge">
+          <span class="year">100+</span>
+          <span class="since">Years of Taste</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">1924</div>
+    <div class="stat-label">Year Founded</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100+</div>
+    <div class="stat-label">Years Serving Karachi</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">1,200+</div>
+    <div class="stat-label">Google Reviews</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3.8★</div>
+    <div class="stat-label">Rated on Google</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <p class="section-eyebrow">Our Story</p>
+      <h2 class="section-title">A Recipe Passed Down Through Generations</h2>
+      <div class="section-line"></div>
+      <p>Sabir Nihari House began in the heart of Urdu Bazaar on Muhammad Ali Jinnah Road — when Karachi was a different city and nihari was still a pre-dawn meal for laborers. Our founder perfected a recipe built on patience: bone-in beef simmered through the night, spices ground fresh, and a broth layered with decades of refinement.</p>
+      <blockquote class="about-quote">"The best nihari in Karachi doesn't need a menu — it just needs time."</blockquote>
+      <p>Today, the same commitment remains. We still use the same slow-cooking tradition, the same spice philosophy, and the same belief that great food cannot be rushed. From a single pot to a full house, Sabir Nihari House has never compromised on what made it famous.</p>
+    </div>
+    <div class="about-photos">
+      <!-- Placeholder images styled to feel authentic -->
+      <div style="grid-column:1/-1; height:260px; background:linear-gradient(160deg,#3a1a08,#6b2010); border:2px solid var(--warm-off); display:flex;align-items:center;justify-content:center;">
+        <span style="color:rgba(232,160,32,0.4);font-size:0.75rem;letter-spacing:0.15em;font-family:'Lato',sans-serif;text-transform:uppercase;">Restaurant Photo</span>
+      </div>
+      <div style="height:180px;background:linear-gradient(135deg,#5a1a05,#8b3015);border:2px solid var(--warm-off);display:flex;align-items:center;justify-content:center;">
+        <span style="color:rgba(232,160,32,0.35);font-size:0.65rem;letter-spacing:0.1em;font-family:'Lato',sans-serif;text-transform:uppercase;">Nihari Bowl</span>
+      </div>
+      <div style="height:180px;background:linear-gradient(135deg,#3d1508,#7a2510);border:2px solid var(--warm-off);display:flex;align-items:center;justify-content:center;">
+        <span style="color:rgba(232,160,32,0.35);font-size:0.65rem;letter-spacing:0.1em;font-family:'Lato',sans-serif;text-transform:uppercase;">Kitchen / Spices</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-inner">
+    <p class="section-eyebrow">What We Serve</p>
+    <h2 class="section-title" style="color:#fff;">The Menu</h2>
+    <div class="section-line"></div>
+    <p class="menu-intro">Every dish begins with the same foundation — slow fire, whole spices, and time. Prices may vary; visit us for the most current rates.</p>
+
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-name">Single Nihari<span class="urdu">سنگل نہاری</span></div>
+        <div class="menu-price">Rs 500</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Double Nihari<span class="urdu">ڈبل نہاری</span></div>
+        <div class="menu-price">Rs 1,000</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Maghaz Nihari<span class="urdu">مغز نہاری</span></div>
+        <div class="menu-price">Rs 780</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Qali Nihari<span class="urdu">قلی نہاری</span></div>
+        <div class="menu-price">Rs 780</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Double Maghaz Nihari<span class="urdu">ڈبل مغز نہاری</span></div>
+        <div class="menu-price">Rs 1,400</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Double Qali Nihari<span class="urdu">ڈبل قلی نہاری</span></div>
+        <div class="menu-price">Rs 1,400</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Chicken Nihari<span class="urdu">چکن نہاری</span></div>
+        <div class="menu-price">Rs 350</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Nashta Paya (Full)<span class="urdu">پایہ (اصل)</span></div>
+        <div class="menu-price">Rs 1,400</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Nashta Paya (Large)<span class="urdu">پایہ (لارج)</span></div>
+        <div class="menu-price">Rs 1,400</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Akhri Nihari (Maghzi)<span class="urdu">آخری نہاری (مغزی)</span></div>
+        <div class="menu-price">Rs 1,800</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Nalli Paya (Special)<span class="urdu">نلی پایہ اسپیشل</span></div>
+        <div class="menu-price">Rs 2,800</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Roti (Non-Tandoor)<span class="urdu">روٹی (غیر روٹی)</span></div>
+        <div class="menu-price">Available</div>
+      </div>
+    </div>
+    <p class="menu-note">* Prices shown are approximate. Served with fresh khameeri roti and condiments.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+    <p class="section-eyebrow">From Our Kitchen</p>
+    <h2 class="section-title">The Food Speaks for Itself</h2>
+    <div class="section-line"></div>
+    <!-- Photo grid placeholders — replace src with real images -->
+    <div class="gallery-grid">
+      <div class="g1" style="background:linear-gradient(135deg,#8b2010,#c84020);display:flex;align-items:center;justify-content:center;border:2px solid var(--warm-off);">
+        <span style="color:rgba(232,160,32,0.4);font-size:0.65rem;letter-spacing:0.1em;font-family:'Lato',sans-serif;text-transform:uppercase;">Photo 1</span>
+      </div>
+      <div class="g2" style="background:linear-gradient(180deg,#5a1005,#9b2510);display:flex;align-items:center;justify-content:center;border:2px solid var(--warm-off);">
+        <span style="color:rgba(232,160,32,0.4);font-size:0.65rem;letter-spacing:0.1em;font-family:'Lato',sans-serif;text-transform:uppercase;">Photo 2 (Tall)</span>
+      </div>
+      <div class="g3" style="background:linear-gradient(135deg,#6b1508,#a83018);display:flex;align-items:center;justify-content:center;border:2px solid var(--warm-off);">
+        <span style="color:rgba(232,160,32,0.4);font-size:0.65rem;letter-spacing:0.1em;font-family:'Lato',sans-serif;text-transform:uppercase;">Photo 3</span>
+      </div>
+      <div class="g4" style="background:linear-gradient(135deg,#3d0f05,#7a2010);display:flex;align-items:center;justify-content:center;border:2px solid var(--warm-off);">
+        <span style="color:rgba(232,160,32,0.4);font-size:0.65rem;letter-spacing:0.1em;font-family:'Lato',sans-serif;text-transform:uppercase;">Photo 4</span>
+      </div>
+      <div class="g5" style="background:linear-gradient(135deg,#501208,#8b2810);display:flex;align-items:center;justify-content:center;border:2px solid var(--warm-off);">
+        <span style="color:rgba(232,160,32,0.4);font-size:0.65rem;letter-spacing:0.1em;font-family:'Lato',sans-serif;text-transform:uppercase;">Photo 5</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT US -->
+<section class="find-us" id="visit">
+  <div class="find-us-inner">
+    <div>
+      <p class="section-eyebrow">Find Us</p>
+      <h2 class="section-title">Come Visit</h2>
+      <div class="section-line"></div>
+
+      <div class="info-block">
+        <p class="info-label">Address</p>
+        <p class="info-value">Sabir Nihari House<br>Urdu Bazaar, Muhammad Ali Jinnah Road<br><strong>Karachi, Pakistan</strong></p>
+      </div>
+
+      <div class="info-block">
+        <p class="info-label">Hours</p>
+        <p class="info-value">
+          Open Daily<br>
+          <strong>Early Morning – Late Night</strong><br>
+          <span style="font-size:0.85rem;color:var(--light-mid);">Best enjoyed at breakfast — the traditional way</span>
+        </p>
+      </div>
+
+      <div class="info-block">
+        <p class="info-label">Service</p>
+        <p class="info-value">Dine-in · Takeaway</p>
+      </div>
+
+      <a href="https://maps.google.com/?q=Sabir+Nihari+House+Karachi" target="_blank" class="map-link">
+        Open in Google Maps
+      </a>
+    </div>
+
+    <div class="map-placeholder">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8B6340" stroke-width="1.5">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+        <circle cx="12" cy="9" r="2.5"/>
+      </svg>
+      <span style="font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--light-mid);">Urdu Bazaar, MA Jinnah Road</span>
+      <span style="font-size:0.72rem;color:#b0926a;">Karachi, Pakistan</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-brand">Sabir Nihari House</p>
+  <p class="footer-tagline">Est. 1924 · Urdu Bazaar, Karachi</p>
+  <p class="footer-copy">© 2024 Sabir Nihari House. All rights reserved.</p>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+  }
+</script>
+</body>
+</html>
